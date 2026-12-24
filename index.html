@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FB Islami Monetization Studio</title>
+  <style>
+    :root {
+      --background: #0f1419;
+      --card: #182028;
+      --border: #2a3642;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #10b981;
+      --primary-foreground: #052e16;
+      --link: #34d399;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --chart-1: #10b981;
+      --chart-2: #3b82f6;
+      --chart-3: #f59e0b;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #059669;
+        --primary-foreground: #ffffff;
+        --link: #047857;
+        --success: #16a34a;
+        --warning: #d97706;
+        --chart-1: #059669;
+        --chart-2: #2563eb;
+        --chart-3: #d97706;
+      }
+    }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 0; background: var(--background); color: var(--foreground); }
+    .hidden { display: none !important; }
+    .max-w-4xl { max-width: 56rem; margin: 0 auto; }
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-lg { max-width: 32rem; }
+    .w-full { width: 100%; }
+    .w-28 { width: 7rem; }
+    .h-2 { height: 0.5rem; }
+    .h-3\.5 { height: 0.875rem; }
+    .h-full { height: 100%; }
+    .max-h-\[88vh\] { max-height: 88vh; }
+    .min-w-0 { min-width: 0; }
+    .shrink-0 { flex-shrink: 0; }
+    .flex-1 { flex: 1 1 0%; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .inline-block { display: inline-block; }
+    .block { display: block; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .col-span-full { grid-column: 1 / -1; }
+    .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .gap-x-4 { column-gap: 1rem; } .gap-y-1 { row-gap: 0.25rem; }
+    .space-y-1 > * + * { margin-top: 0.25rem; }
+    .space-y-1\.5 > * + * { margin-top: 0.375rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-4 > * + * { margin-top: 1rem; }
+    .p-0 { padding: 0; } .p-1 { padding: 0.25rem; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-3\.5 { padding: 0.875rem; } .p-4 { padding: 1rem; } .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; } .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; } .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; } .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; } .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .pt-1 { padding-top: 0.25rem; } .pt-1\.5 { padding-top: 0.375rem; } .pt-2 { padding-top: 0.5rem; } .pb-1 { padding-bottom: 0.25rem; } .pb-2 { padding-bottom: 0.5rem; }
+    .mt-0\.5 { margin-top: 0.125rem; } .mt-1 { margin-top: 0.25rem; } .mt-auto { margin-top: auto; } .ml-auto { margin-left: auto; }
+    .rounded-sm { border-radius: 0.125rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; } .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-t-2xl { border-radius: 1rem 1rem 0 0; } .rounded-full { border-radius: 9999px; }
+    .border { border: 1px solid var(--border); } .border-t { border-top: 1px solid var(--border); } .border-b { border-bottom: 1px solid var(--border); }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-\[var\(--primary\)\] { border-color: var(--primary); }
+    .border-\[var\(--success\)\] { border-color: var(--success); }
+    .border-\[var\(--warning\)\] { border-color: var(--warning); }
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--foreground\)\] { background-color: var(--foreground); }
+    .bg-black\/60 { background-color: rgba(0,0,0,0.6); }
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--background\)\] { color: var(--background); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .uppercase { text-transform: uppercase; } .tracking-wide { letter-spacing: 0.025em; }
+    .leading-snug { line-height: 1.375; } .leading-relaxed { line-height: 1.625; }
+    .text-left { text-align: left; } .text-right { text-align: right; } .text-center { text-align: center; }
+    .underline { text-decoration: underline; }
+    .whitespace-nowrap { white-space: nowrap; } .whitespace-pre-line { white-space: pre-line; }
+    .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; } .overflow-hidden { overflow: hidden; }
+    .fixed { position: fixed; } .inset-0 { inset: 0; } .bottom-4 { bottom: 1rem; } .left-1\/2 { left: 50%; } .-translate-x-1\/2 { transform: translateX(-50%); } .z-50 { z-index: 50; }
+    .cursor-pointer { cursor: pointer; }
+    .list-decimal { list-style-type: decimal; } .list-inside { list-style-position: inside; }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.35); }
+    .w-2\.5 { width: 0.625rem; } .h-2\.5 { height: 0.625rem; }
+    input[type="range"] { accent-color: var(--primary); }
+    input[type="checkbox"] { accent-color: var(--success); width: 1rem; height: 1rem; }
+    button, select, input, textarea { font-family: inherit; }
+    @media (min-width: 640px) {
+      .sm\:flex { display: flex !important; }
+      .sm\:hidden { display: none !important; }
+      .sm\:items-center { align-items: center; }
+      .sm\:p-4 { padding: 1rem; } .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:rounded-2xl { border-radius: 1rem; }
+      .sm\:text-xl { font-size: 1.25rem; }
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .md\:col-span-2 { grid-column: span 2 / span 2; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="text-xs font-medium text-[var(--primary)] tracking-wide uppercase">Facebook Content Monetization · 2026</div>
+          <h1 class="text-lg sm:text-xl font-bold text-[var(--foreground)] leading-snug mt-0.5">Studio Konten Islami (USD)</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-1">Bank 30 hari siap salin, pelacak produksi, simulator RPM dolar, &amp; checklist aman Meta.</p>
+        </div>
+        <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-xl p-1 shrink-0" role="group" aria-label="Pilih Bahasa Pasar">
+          <button id="lang-id" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer">ID</button>
+          <button id="lang-en" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer">EN (RPM+)</button>
+        </div>
+      </div>
+
+      <!-- Mini Stats -->
+      <div class="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--border)]">
+        <div class="bg-[var(--background)] rounded-xl px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Tayang</div>
+          <div id="stat-published" class="text-sm font-bold tabular-nums text-[var(--success)]">0 / 30</div>
+        </div>
+        <div class="bg-[var(--background)] rounded-xl px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Siap Upload</div>
+          <div id="stat-ready" class="text-sm font-bold tabular-nums text-[var(--primary)]">0</div>
+        </div>
+        <div class="bg-[var(--background)] rounded-xl px-3 py-2">
+          <div class="text-xs text-[var(--muted-foreground)]">Aman Meta</div>
+          <div id="stat-safety" class="text-sm font-bold tabular-nums text-[var(--foreground)]">0%</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-1.5 overflow-x-auto whitespace-nowrap pb-1" aria-label="Menu Studio">
+      <button data-tab="ideas" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0">Bank 30 Hari</button>
+      <button data-tab="calc" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0">Kalkulator USD</button>
+      <button data-tab="safety" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0">Checklist Meta</button>
+      <button data-tab="strategy" type="button" class="tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer shrink-0">Strategi</button>
+    </nav>
+
+    <!-- TAB 1: BANK IDE & SCRIPT -->
+    <section id="panel-ideas" class="space-y-3">
+      <!-- Compact Search + Filter Toggle -->
+      <div class="flex gap-2 items-center">
+        <input id="search-input" type="search" placeholder="Cari judul, pilar, atau topik..." class="flex-1 min-w-0 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+        <button id="toggle-filters" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] shrink-0 sm:hidden cursor-pointer">Filter</button>
+        <button id="open-add-modal" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0 cursor-pointer">+ Ide</button>
+      </div>
+
+      <!-- Filter Bar (collapsible on mobile) -->
+      <div id="filter-bar" class="hidden sm:flex flex-wrap gap-2 items-center bg-[var(--card)] border border-[var(--border)] rounded-xl p-2.5">
+        <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+          Format
+          <select id="filter-format" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs text-[var(--foreground)]">
+            <option value="all">Semua</option>
+            <option value="Reels">Reels</option>
+            <option value="Video">Video</option>
+            <option value="Carousel">Carousel</option>
+            <option value="Foto">Foto</option>
+            <option value="Teks">Teks</option>
+          </select>
+        </label>
+        <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+          Status
+          <select id="filter-status" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs text-[var(--foreground)]">
+            <option value="all">Semua</option>
+            <option value="Ide">Ide</option>
+            <option value="Draft">Draft</option>
+            <option value="Siap">Siap</option>
+            <option value="Tayang">Tayang</option>
+          </select>
+        </label>
+        <label class="text-xs text-[var(--muted-foreground)] flex items-center gap-1.5">
+          Pilar
+          <select id="filter-pillar" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs text-[var(--foreground)]">
+            <option value="all">Semua</option>
+            <option value="Tadabbur">Tadabbur</option>
+            <option value="Kisah">Kisah</option>
+            <option value="Doa">Doa</option>
+            <option value="Fiqih Ringkas">Fiqih Ringkas</option>
+            <option value="Amalan Jumat">Amalan Jumat</option>
+            <option value="Akhlak">Akhlak</option>
+            <option value="Rezeki">Rezeki</option>
+            <option value="Keluarga">Keluarga</option>
+            <option value="Muhasabah">Muhasabah</option>
+            <option value="Produktivitas">Produktivitas</option>
+          </select>
+        </label>
+        <span id="result-count" class="text-xs text-[var(--muted-foreground)] ml-auto tabular-nums">30 ide</span>
+      </div>
+
+      <!-- Cards List -->
+      <div id="ideas-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 2: KALKULATOR USD -->
+    <section id="panel-calc" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4">
+        <div>
+          <h2 class="text-sm font-bold text-[var(--foreground)]">Simulator Pendapatan Bulanan (USD &amp; IDR)</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Estimasi ilustratif berdasarkan asumsi RPM — hasil aktual bergantung pada retensi, negara penonton, dan kebijakan Meta.</p>
+        </div>
+
+        <!-- Preset Audience -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Preset Pasar Audiens</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button data-rpm="0.05" type="button" class="rpm-preset px-3 py-2 rounded-xl border text-left text-xs cursor-pointer transition-colors">
+              <div class="font-semibold text-[var(--foreground)]">Indonesia (ID)</div>
+              <div class="text-[var(--muted-foreground)]">Asumsi RPM ~$0.05</div>
+            </button>
+            <button data-rpm="0.12" type="button" class="rpm-preset px-3 py-2 rounded-xl border text-left text-xs cursor-pointer transition-colors">
+              <div class="font-semibold text-[var(--foreground)]">Campuran ID+MY/SG</div>
+              <div class="text-[var(--muted-foreground)]">Asumsi RPM ~$0.12</div>
+            </button>
+            <button data-rpm="0.28" type="button" class="rpm-preset px-3 py-2 rounded-xl border text-left text-xs cursor-pointer transition-colors">
+              <div class="font-semibold text-[var(--foreground)]">Global EN (Tier-1)</div>
+              <div class="text-[var(--muted-foreground)]">Asumsi RPM ~$0.28</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+          <label class="space-y-1 block">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Tayangan Memenuhi Syarat / bln</span>
+              <span id="val-views" class="font-mono font-semibold tabular-nums">500.000</span>
+            </div>
+            <input id="in-views" type="range" min="10000" max="5000000" step="10000" value="500000" class="w-full accent-[var(--primary)]" />
+          </label>
+
+          <label class="space-y-1 block">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">RPM Iklan (USD / 1.000 view)</span>
+              <span id="val-rpm" class="font-mono font-semibold tabular-nums">$0.12</span>
+            </div>
+            <input id="in-rpm" type="range" min="0.02" max="0.80" step="0.01" value="0.12" class="w-full accent-[var(--primary)]" />
+          </label>
+
+          <label class="space-y-1 block">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Stars Diterima / bln (1 Star = $0.01)</span>
+              <span id="val-stars" class="font-mono font-semibold tabular-nums">2.000</span>
+            </div>
+            <input id="in-stars" type="range" min="0" max="50000" step="500" value="2000" class="w-full accent-[var(--primary)]" />
+          </label>
+
+          <label class="space-y-1 block">
+            <div class="flex justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Affiliate / Produk Digital (USD / bln)</span>
+              <span id="val-aff" class="font-mono font-semibold tabular-nums">$50</span>
+            </div>
+            <input id="in-aff" type="range" min="0" max="1000" step="10" value="50" class="w-full accent-[var(--primary)]" />
+          </label>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 text-xs pt-1 border-t border-[var(--border)]">
+          <span class="text-[var(--muted-foreground)]">Kurs Asumsi (IDR per $1 USD)</span>
+          <input id="in-rate" type="number" min="10000" max="25000" step="100" value="16000" class="w-28 bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 text-right font-mono tabular-nums text-[var(--foreground)]" />
+        </div>
+
+        <!-- Totals -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Iklan Konten</div>
+            <div id="out-ads" class="text-base font-bold tabular-nums mt-0.5">$60.00</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Stars</div>
+            <div id="out-stars" class="text-base font-bold tabular-nums mt-0.5">$20.00</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3">
+            <div class="text-xs text-[var(--muted-foreground)]">Affiliate/Produk</div>
+            <div id="out-aff" class="text-base font-bold tabular-nums mt-0.5">$50.00</div>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--primary)] rounded-xl p-3">
+            <div class="text-xs text-[var(--primary)] font-semibold">Total / Bulan</div>
+            <div id="out-total-usd" class="text-base font-bold tabular-nums mt-0.5 text-[var(--foreground)]">$130.00</div>
+            <div id="out-total-idr" class="text-xs text-[var(--muted-foreground)] tabular-nums">≈ Rp2.080.000</div>
+          </div>
+        </div>
+
+        <!-- Visual Breakdown Bar -->
+        <div class="space-y-1.5">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Proporsi Sumber Pendapatan</div>
+          <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-[var(--background)] border border-[var(--border)]">
+            <div id="bar-ads" style="width:46%; background-color:var(--chart-1)"></div>
+            <div id="bar-stars" style="width:15%; background-color:var(--chart-2)"></div>
+            <div id="bar-aff" style="width:39%; background-color:var(--chart-3)"></div>
+          </div>
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted-foreground)]">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:var(--chart-1)"></span>Iklan Konten</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:var(--chart-2)"></span>Stars</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm inline-block" style="background-color:var(--chart-3)"></span>Affiliate/Digital</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CHECKLIST AMAN MONETISASI META -->
+    <section id="panel-safety" class="hidden space-y-3">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--border)]">
+          <div>
+            <h2 class="text-sm font-bold text-[var(--foreground)]">Checklist Pra-Upload Aman Monetisasi (2026)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Centang sebelum upload agar terhindar dari ikon kuning / *Limited Originality*.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="safety-badge" class="px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)]">0% · Belum Dicek</span>
+            <button id="reset-safety" type="button" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] underline cursor-pointer">Reset</button>
+          </div>
+        </div>
+        <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+          <div id="safety-progress" class="h-full transition-all duration-300" style="width:0%; background-color:var(--primary)"></div>
+        </div>
+        <div id="safety-list" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: STRATEGI RINGKAS -->
+    <section id="panel-strategy" class="hidden space-y-3">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Alur Kerja 1 Jam / Minggu (Full HP)</h3>
+          <ol class="text-xs text-[var(--muted-foreground)] space-y-1.5 list-decimal list-inside leading-relaxed">
+            <li><strong class="text-[var(--foreground)]">Pilih 7 ide</strong> dari tab Bank 30 Hari sesuai pilar mingguan.</li>
+            <li><strong class="text-[var(--foreground)]">Salin script &amp; rekam suara (VO)</strong> di tempat tenang (suara sendiri = 100% orisinal).</li>
+            <li><strong class="text-[var(--foreground)]">Edit cepat di HP</strong> (CapCut / VN): klip alam/estetik bebas royalti + teks besar terbaca + tanpa watermark.</li>
+            <li><strong class="text-[var(--foreground)]">Cek Checklist Meta</strong> sebelum menjadwalkan posting lewat Meta Business Suite.</li>
+          </ol>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Jam Posting Optimal (WIB)</h3>
+          <div class="space-y-2 text-xs">
+            <div class="flex justify-between p-2 rounded-lg bg-[var(--background)]">
+              <span class="font-semibold">Subuh · 05.00–06.30</span>
+              <span class="text-[var(--muted-foreground)]">Doa pagi &amp; refleksi</span>
+            </div>
+            <div class="flex justify-between p-2 rounded-lg bg-[var(--background)]">
+              <span class="font-semibold">Siang · 12.00–13.30</span>
+              <span class="text-[var(--muted-foreground)]">Fiqih ringkas &amp; carousel</span>
+            </div>
+            <div class="flex justify-between p-2 rounded-lg bg-[var(--background)]">
+              <span class="font-semibold">Malam · 19.30–21.30</span>
+              <span class="text-[var(--muted-foreground)]">Kisah &amp; tadabbur (Reels)</span>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] pt-1">Untuk target <strong>Global EN</strong>, sesuaikan jam posting dengan pagi/malam waktu AS (EST) atau Inggris (GMT).</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2 md:col-span-2">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Tangga Monetisasi Berlapis (2026)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">1. Iklan Konten</div>
+              <p class="text-[var(--muted-foreground)] mt-1">Reels (30–90d), video panjang, foto, teks, &amp; stories dalam 1 program.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">2. Stars</div>
+              <p class="text-[var(--muted-foreground)] mt-1">1 Star = $0,01. Aktifkan di Reels menyentuh &amp; Live muhasabah.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">3. Affiliate Halal</div>
+              <p class="text-[var(--muted-foreground)] mt-1">Buku Islam, jurnal Ramadan, perlengkapan ibadah, kurma/madu.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+              <div class="font-semibold text-[var(--foreground)]">4. Subscriptions</div>
+              <p class="text-[var(--muted-foreground)] mt-1">Komunitas eksklusif, kajian rutin, &amp; template PDF muhasabah.</p>
+            </div>
+          </div>
+          <p class="text-xs text-[var(--muted-foreground)] pt-1">Catatan: Program <em>In-stream ads for Live</em> berakhir 15 Juni 2026; gunakan Stars untuk pendapatan dari siaran langsung.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DETAIL MODAL / DRAWER -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden">
+        <div class="flex items-start justify-between gap-3 p-4 border-b border-[var(--border)] shrink-0">
+          <div class="min-w-0">
+            <div id="md-meta" class="text-xs text-[var(--primary)] font-semibold"></div>
+            <h3 id="md-title" class="text-base font-bold text-[var(--foreground)] mt-0.5 leading-snug"></h3>
+          </div>
+          <button id="close-detail" type="button" class="px-2.5 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs font-semibold cursor-pointer shrink-0">Tutup</button>
+        </div>
+        <div class="p-4 overflow-y-auto space-y-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="text-[var(--muted-foreground)] flex items-center gap-1.5">
+              Status:
+              <select id="md-status" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1 text-xs text-[var(--foreground)]">
+                <option value="Ide">Ide</option>
+                <option value="Draft">Draft</option>
+                <option value="Siap">Siap</option>
+                <option value="Tayang">Tayang</option>
+              </select>
+            </label>
+            <button id="md-copy-all" type="button" class="ml-auto px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Salin Semua</button>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-[var(--foreground)]">Hook (3 Detik Pertama)</span>
+              <button data-copy="md-hook" type="button" class="copy-btn text-[var(--link)] font-semibold cursor-pointer">Salin</button>
+            </div>
+            <p id="md-hook" class="text-[var(--foreground)] leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-[var(--foreground)]">Script / Isi Konten</span>
+              <button data-copy="md-script" type="button" class="copy-btn text-[var(--link)] font-semibold cursor-pointer">Salin</button>
+            </div>
+            <p id="md-script" class="text-[var(--foreground)] whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-[var(--foreground)]">Caption &amp; Hashtag (Aman Monetisasi)</span>
+              <button data-copy="md-caption" type="button" class="copy-btn text-[var(--link)] font-semibold cursor-pointer">Salin</button>
+            </div>
+            <p id="md-caption" class="text-[var(--foreground)] whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-semibold text-[var(--foreground)]">Arahan Visual / Prompt Stock</span>
+              <button data-copy="md-visual" type="button" class="copy-btn text-[var(--link)] font-semibold cursor-pointer">Salin</button>
+            </div>
+            <p id="md-visual" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+          </div>
+
+          <div class="space-y-1">
+            <label for="md-note" class="font-semibold text-[var(--foreground)] block">Catatan Pribadi</label>
+            <textarea id="md-note" rows="2" placeholder="Misal: sudah rekam VO, tinggal tambah subtitle..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-xl p-2.5 text-xs text-[var(--foreground)] placeholder-[var(--placeholder)]"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD IDEA MODAL -->
+    <div id="add-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <form id="add-form" class="bg-[var(--card)] border border-[var(--border)] rounded-t-2xl sm:rounded-2xl w-full max-w-lg p-4 space-y-3 text-xs">
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+          <h3 class="text-sm font-bold text-[var(--foreground)]">Tambah Ide Konten Baru</h3>
+          <button id="close-add" type="button" class="px-2 py-1 rounded-lg bg-[var(--background)] border border-[var(--border)] cursor-pointer">Batal</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Format</span>
+            <select id="new-format" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1.5 text-[var(--foreground)]">
+              <option>Reels</option><option>Video</option><option>Carousel</option><option>Foto</option><option>Teks</option>
+            </select>
+          </label>
+          <label class="space-y-1 block">
+            <span class="text-[var(--muted-foreground)]">Pilar</span>
+            <select id="new-pillar" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-2 py-1.5 text-[var(--foreground)]">
+              <option>Tadabbur</option><option>Kisah</option><option>Doa</option><option>Fiqih Ringkas</option><option>Amalan Jumat</option><option>Akhlak</option><option>Rezeki</option><option>Keluarga</option><option>Muhasabah</option><option>Produktivitas</option>
+            </select>
+          </label>
+        </div>
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Judul Ide</span>
+          <input id="new-title" required placeholder="Contoh: Doa saat hati terasa berat" class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)]" />
+        </label>
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Hook (3 detik pertama)</span>
+          <input id="new-hook" placeholder="Kalimat pembuka yang relatable..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)]" />
+        </label>
+        <label class="space-y-1 block">
+          <span class="text-[var(--muted-foreground)]">Script / Isi Singkat</span>
+          <textarea id="new-script" rows="3" placeholder="Tulis poin utama & penutup hangat..." class="w-full bg-[var(--background)] border border-[var(--border)] rounded-lg px-3 py-2 text-[var(--foreground)]"></textarea>
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Simpan Ide</button>
+      </form>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[var(--foreground)] text-[var(--background)] text-xs font-semibold shadow-lg">Tersalin!</div>
+  </div>
+
+  <script>
+    const BASE_IDEAS = [
+      {
+        id: 1, day: 1, format: "Reels", duration: "45d", pillar: "Tadabbur",
+        id_t: "Kenapa rezeki terasa sempit meski kerja keras?",
+        id_h: "Pernah nggak sih kamu merasa sudah kerja paling keras, tapi hasilnya kayak jalan di tempat?",
+        id_s: "Kadang yang sempit bukan jumlah uangnya, tapi keberkahan di dalamnya.\n\nCoba cek 3 hal kecil hari ini:\n1. Apakah shalat kita masih sering tergesa-gesa?\n2. Apakah ada hak orang tua atau sedekah kecil yang tertunda?\n3. Apakah lisan kita masih sering mengeluh dibandingkan bersyukur?\n\nIngat, rezeki bukan cuma angka — ketenangan hati adalah rezeki paling mahal.",
+        id_c: "Rezeki bukan hanya tentang seberapa besar yang masuk, tapi seberapa tenang hati saat menerimanya.\n\nSimpan pengingat ini kalau hari ini terasa berat.\n\n#TadabburHarian #RezekiBerkah #PengingatDiri #Muhasabah",
+        en_t: "Why Rizq Feels Stuck Even When You Work Hard",
+        en_h: "Have you ever worked your absolute hardest, yet felt like nothing is moving forward?",
+        en_s: "Sometimes what feels tight isn't the amount you earn — it's the peace and barakah inside it.\n\nPause and check 3 quiet things today:\n1. Are your prayers rushed out of habit?\n2. Is there a small act of charity or kindness you've delayed?\n3. Has worry quietly replaced gratitude in your words?\n\nReal rizq isn't just numbers on a screen — peace of heart is a blessing money can't buy.",
+        en_c: "Rizq is not only how much arrives, but how much peace stays with it.\n\nSave this gentle reminder for a heavy day.\n\n#IslamicReminder #Rizq #Barakah #MuslimReflection",
+        vis: "B-roll hujan rintik di jendela / kopi pagi / langit senja tenang, teks besar kontras tinggi di tengah, VO lembut."
+      },
+      {
+        id: 2, day: 2, format: "Carousel", duration: "5 slide", pillar: "Doa",
+        id_t: "3 doa pendek sebelum mulai kerja pagi",
+        id_h: "Slide 1: Jangan langsung buka layar kerja sebelum baca 3 doa pendek ini.",
+        id_s: "Slide 2: Allahumma inni as'aluka 'ilman nafi'an, wa rizqan thayyiban, wa 'amalan mutaqabbalan. (Ya Allah, aku memohon ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima — HR. Ibnu Majah).\nSlide 3: Rabbi yassir wa la tu'assir. (Ya Rabb, mudahkanlah dan jangan persulit).\nSlide 4: Hasbunallahu wa ni'mal wakil. (Cukuplah Allah sebagai penolong kami — QS. Ali 'Imran: 173).\nSlide 5: Mulai dengan tenang, biarkan keberkahan mengikuti.",
+        id_c: "Cukup 30 detik sebelum mulai aktivitas. Simpan slide ini biar mudah dibaca tiap pagi.\n\n#DoaPagi #BerkahKerja #MuslimProduktif",
+        en_t: "3 Short Morning Duas Before Starting Work",
+        en_h: "Slide 1: Pause for 30 seconds before opening your laptop or phone today.",
+        en_s: "Slide 2: Ask for beneficial knowledge, pure provision, and accepted deeds.\nSlide 3: Rabbi yassir wa la tu'assir — O Lord, make it easy and not difficult.\nSlide 4: Hasbunallahu wa ni'mal wakil — Allah is sufficient for us (Quran 3:173).\nSlide 5: Begin calmly, and let barakah carry the rest.",
+        en_c: "30 seconds before work can shift your entire morning. Save these slides for tomorrow.\n\n#MorningDua #IslamicProductivity #MuslimDaily",
+        vis: "Desain 5 slide pastel krem & hijau sage, font sans-serif besar, ornamen geometris Islam tipis."
+      },
+      {
+        id: 3, day: 3, format: "Reels", duration: "60d", pillar: "Kisah",
+        id_t: "Pelajaran sabar dari kisah Nabi Ayyub AS",
+        id_h: "Di saat semua hal hilang satu per satu, ada satu hal yang tidak pernah dilepas Nabi Ayyub.",
+        id_s: "Harta, kesehatan, bahkan orang-orang terdekat pernah menjauh.\nTapi dalam doanya (QS. Al-Anbiya: 83), beliau tidak pernah marah atau menyalahkan takdir.\nBeliau hanya berucap dengan lembut: 'Sungguh aku telah ditimpa penyakit, dan Engkau Tuhan Yang Maha Penyayang.'\n\nSabar bukan berarti tidak merasa sakit. Sabar adalah tetap berbaik sangka kepada Allah meski hati sedang perih.",
+        id_c: "Sabar bukan soal kuat tanpa air mata, tapi tetap percaya pada kasih sayang Allah di tengah ujian.\n\n#KisahNabi #NabiAyyub #Sabar #RefleksiIslami",
+        en_t: "A Quiet Lesson on Patience from Prophet Ayyub",
+        en_h: "When everything fell apart at once, there was one thing Prophet Ayyub refused to lose.",
+        en_s: "Wealth, health, and comfort were all tested.\nYet in his dua (Quran 21:83), he never complained with anger. He simply whispered with mercy: 'Indeed, adversity has touched me, and You are the Most Merciful of the merciful.'\n\nPatience doesn't mean you don't feel pain. It means keeping hope in Allah's mercy even while you ache.",
+        en_c: "Patience isn't pretending it doesn't hurt. It's trusting Allah's mercy anyway.\n\n#ProphetStories #Sabr #QuranReflection #Faith",
+        vis: "Footage gurun/padang pasir saat senja, cahaya hangat keemasan, transisi pelan, subtitle rapi per frasa."
+      },
+      {
+        id: 4, day: 4, format: "Teks", duration: "1 post", pillar: "Tadabbur",
+        id_t: "Pengingat untuk hati yang sedang lelah menunggu",
+        id_h: "Buat kamu yang hari ini merasa doanya belum juga terlihat jawabannya...",
+        id_s: "Tarik napas dulu.\nTidak semua penundaan berarti penolakan.\nTerkadang Allah sedang merapikan hal-hal yang belum kamu lihat — menenangkan hatimu, atau menjauhkanmu dari sesuatu yang kelak melukaimu.\n\nTeruslah berikhtiar secukupnya, istirahatlah jika lelah, dan jangan berhenti berharap.\n\nHari ini kamu sudah cukup berusaha. Semoga Allah mudahkan langkahmu besok.",
+        id_c: "Pengingat tenang untuk malam ini.\n\nKalau kamu mau, tulis satu kata yang mewakili perasaanmu hari ini.\n\n#MuhasabahMalam #TenangHati #PengingatIslami",
+        en_t: "A Gentle Reminder for a Tired Heart Waiting on Allah",
+        en_h: "If you're quietly wondering why your prayer hasn't been answered yet...",
+        en_s: "Take a slow breath.\nNot every delay is a denial.\nSometimes Allah is protecting you from a door that wasn't meant to open yet — or softening your heart for something far better.\n\nDo what you can today, rest when you're tired, and keep asking with hope.\n\nIf you'd like, drop one word below describing how your heart feels tonight.",
+        en_c: "A quiet note for anyone waiting tonight.\n\n#IslamicReminder #Tawakkul #HopeInAllah #MuslimCommunity",
+        vis: "Postingan teks murni di latar warna polos lembut (fitur background teks Facebook) agar mudah dibaca & dibagikan."
+      },
+      {
+        id: 5, day: 5, format: "Reels", duration: "50d", pillar: "Amalan Jumat",
+        id_t: "5 sunnah ringan hari Jumat yang sering terlewat",
+        id_h: "Hari Jumat itu singkat banget — jangan sampai lewat tanpa 5 sunnah ringan ini.",
+        id_s: "1. Mandi sebelum berangkat Jumatan / bersihkan diri.\n2. Pakai pakaian terbaik & wewangian (bagi laki-laki).\n3. Perbanyak shalawat kepada Nabi Muhammad SAW.\n4. Baca Surat Al-Kahfi (boleh dicicil pagi, siang, sore).\n5. Cari waktu mustajab berdoa di penghujung sore menjelang Maghrib.\n\nNggak perlu berat, mulai dari satu yang paling mudah hari ini.",
+        id_c: "Jumat berkah! Dari 5 sunnah ini, mana yang paling sering kamu jaga?\n\n#JumatBerkah #SunnahJumat #AmalanHarian",
+        en_t: "5 Easy Friday Sunnahs Most People Forget",
+        en_h: "Friday passes quickly — don't let today slip by without these 5 light sunnahs.",
+        en_s: "1. Take a purifying shower (ghusl) and freshen up.\n2. Wear your cleanest, best clothes.\n3. Increase your salawat upon Prophet Muhammad (peace be upon him).\n4. Read Surah Al-Kahf — even a few verses at a time.\n5. Catch the blessed hour of dua before Maghrib.\n\nStart with just one today and keep it gentle.",
+        en_c: "Jumu'ah Mubarak! Which of these 5 do you already keep as a habit?\n\n#JumuahMubarak #FridaySunnah #IslamicHabits",
+        vis: "B-roll masjid pagi hari, cahaya matahari masuk dari jendela, teks bernomor 1–5 muncul sinkron."
+      },
+      {
+        id: 6, day: 6, format: "Video", duration: "2–3m", pillar: "Kisah",
+        id_t: "Sahabat yang terkenal sederhana tapi doanya mustajab",
+        id_h: "Apa rahasia orang biasa yang namanya tidak terkenal di bumi, tapi dikenal di langit?",
+        id_s: "Dalam banyak kisah teladan para tabi'in seperti Uwais al-Qarni, keutamaan seseorang tidak selalu terlihat dari popularitas.\n1. Ia menjaga bakti yang tulus kepada ibunya tanpa ingin dipuji manusia.\n2. Ia mencukupkan diri dengan hidup sederhana.\n3. Ia menyembunyikan kebaikannya seperti menyembunyikan aib.\n\nPelajaran untuk kita: kebaikan kecil yang ikhlas tanpa kamera sering kali jauh lebih berat timbangannya.",
+        id_c: "Kisah singkat akhir pekan tentang keikhlasan yang tersembunyi. Semoga menginspirasi langkah kecil kita hari ini.\n\n#KisahTeladan #Ikhlas #SejarahIslam #MotivasiIslami",
+        en_t: "The Humble Worshipper Whose Sincerity Echoed in Heaven",
+        en_h: "What makes someone completely unknown on earth, yet honored in the heavens?",
+        en_s: "Stories from early Islamic history, like Uwais al-Qarni, remind us that greatness isn't measured by followers or fame.\n1. Deep, selfless devotion to his mother.\n2. Contentment with a simple life.\n3. Hiding good deeds just as carefully as hiding mistakes.\n\nIn a world obsessed with being seen, quiet sincerity is a superpower.",
+        en_c: "A weekend story about hidden sincerity. Save it for whenever life feels noisy.\n\n#IslamicHistory #Sincerity #Ikhlas #Storytelling",
+        vis: "Video rasio 16:9 atau 4:5 dengan beberapa klip transisi halus (langit, jalan setapak, lampu lentera), narasi bercerita pelan."
+      },
+      {
+        id: 7, day: 7, format: "Carousel", duration: "5 slide", pillar: "Muhasabah",
+        id_t: "Checklist evaluasi diri akhir pekan (5 menit)",
+        id_h: "Slide 1: Sebelum minggu baru dimulai, cek 4 hal ini selama 5 menit.",
+        id_s: "Slide 2: Bagaimana kualitas shalatku minggu ini?\nSlide 3: Siapa yang mungkin sempat terluka oleh ucapanku?\nSlide 4: Satu kebiasaan baik apa yang berhasil kujaga?\nSlide 5: Satu niat sederhana untuk minggu depan — Bismillah.",
+        id_c: "Muhasabah bukan untuk menyalahkan diri, tapi supaya minggu depan melangkah lebih ringan.\n\n#Muhasabah #EvaluasiDiri #MuslimMindful",
+        en_t: "5-Minute Sunday Islamic Self-Reflection Checklist",
+        en_h: "Slide 1: Before Monday rushes in, pause for a gentle 5-minute check-in.",
+        en_s: "Slide 2: How present were my prayers this week?\nSlide 3: Is there anyone I need to forgive — or apologize to?\nSlide 4: One small good habit I kept going.\nSlide 5: One realistic intention for next week — Bismillah.",
+        en_c: "Reflection isn't about guilt — it's about entering the week lighter.\n\n#MuslimReflection #Muhasabah #WeeklyReset",
+        vis: "Carousel minimal desain jurnal/notebook dengan ikon centang rapi."
+      },
+      {
+        id: 8, day: 8, format: "Reels", duration: "40d", pillar: "Fiqih Ringkas",
+        id_t: "Tips praktis wudhu saat dalam perjalanan",
+        id_h: "Sering bingung wudhu di rest area yang ramai atau sempit? Ini tips ringkasnya.",
+        id_s: "Pertama, pastikan air yang digunakan suci dan mengalir.\nKedua, utamakan membasuh anggota wajib secara sempurna (wajah, tangan sampai siku, mengusap sebagian kepala, kaki sampai mata kaki).\nKetiga, manfaatkan botol semprot air bersih secukupnya saat kondisi darurat air terbatas.\n\n(Selalu rujuk panduan fiqih atau ustadz terpercaya untuk kondisi khusus safar.)",
+        id_c: "Ibadah itu mudah kalau kita tahu ilmunya. Simpan biar berguna saat perjalanan jauh nanti!\n\n#FiqihRingkas #TipsSafar #BelajarIslam",
+        en_t: "Quick Wudu Tips While Traveling",
+        en_h: "Ever felt stuck trying to make wudu at a busy airport or highway stop?",
+        en_s: "First, remember to focus calmly on the essential obligatory parts (face, arms to elbows, wiping the head, feet to ankles).\nSecond, carry a small clean spray bottle if water access is tight.\nThird, check trusted scholarly guidance on wiping over thick socks (khuff) if you're traveling in cold weather.\n\nIslam is designed with ease for travelers.",
+        en_c: "Save these practical tips for your next road trip or flight.\n\n#FiqhMadeSimple #MuslimTravel #WuduTips",
+        vis: "Visual bersih perjalanan/mobil/pesawat + daftar poin ringkas di layar."
+      },
+      {
+        id: 9, day: 9, format: "Reels", duration: "55d", pillar: "Tadabbur",
+        id_t: "Saat rencana kita gagal, Allah sedang menjaga apa?",
+        id_h: "Rencana yang batal minggu ini mungkin sedang menyelamatkanmu dari penyesalan tahun depan.",
+        id_s: "Kita hanya bisa melihat satu halaman di depan. Allah melihat seluruh isi buku.\nDalam QS. Al-Baqarah: 216 diingatkan: boleh jadi kamu membenci sesuatu padahal itu baik bagimu, dan boleh jadi kamu menyukai sesuatu padahal itu buruk bagimu.\n\nKalau hari ini pintunya tertutup, bukan berarti jalanmu buntu — artinya Allah sedang mengarahkanmu ke pintu yang lebih tepat.",
+        id_c: "Allah Maha Mengetahui, sedangkan kita tidak mengetahui. Tetap semangat melangkah.\n\n#AlBaqarah216 #TakdirBaik #Tadabbur",
+        en_t: "When Your Plan Falls Apart, Look for This Mercy",
+        en_h: "The plan that fell apart this week might be protecting you from regret next year.",
+        en_s: "We only see a single page. Allah sees the entire story.\nQuran 2:216 reminds us: perhaps you dislike a thing and it is good for you, and perhaps you love a thing and it is bad for you.\n\nA closed door isn't a dead end — it's redirection.",
+        en_c: "Trust the Author when the chapter feels confusing.\n\n#Quran216 #Tawakkul #DivineTiming #IslamicReminder",
+        vis: "B-roll pintu kayu terbuka / jalan pegunungan berkabut / matahari terbit."
+      },
+      {
+        id: 10, day: 10, format: "Foto", duration: "1 foto", pillar: "Doa",
+        id_t: "Arti kalimat Hasbunallahu wa ni'mal wakil saat cemas",
+        id_h: "Saat pikiran terlalu ramai memikirkan hari esok, ulangi kalimat pendek ini pelan-pelan.",
+        id_s: "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ\nHasbunallahu wa ni'mal wakil.\n\nArtinya: 'Cukuplah Allah menjadi penolong bagi kami, dan Dia sebaik-baik pelindung.' (QS. Ali 'Imran: 173).\n\nSerahkan yang di luar kendalimu, fokuslah pada ikhtiar terbaikmu hari ini.",
+        id_c: "Simpan sebagai pengingat di galeri saat hati mulai cemas.\n\n#DoaPenenang #Hasbunallah #KetenanganHati",
+        en_t: "Finding Peace in Hasbunallahu wa ni'mal wakil",
+        en_h: "When your mind is loud with tomorrow's worries, repeat this short anchor.",
+        en_s: "Hasbunallahu wa ni'mal wakil.\n\n'Sufficient for us is Allah, and He is the best Disposer of affairs.' (Quran 3:173).\n\nHand over what you cannot control, and take one steady step forward.",
+        en_c: "Save this graphic for the days your mind feels heavy.\n\n#Hasbunallah #PeacefulHeart #QuranQuote",
+        vis: "Foto landscape alam hijau/laut tenang dengan tipografi Arab + terjemahan rapi dan margin lega."
+      },
+      {
+        id: 11, day: 11, format: "Reels", duration: "60d", pillar: "Akhlak",
+        id_t: "3 tanda kamu sedang diangkat derajatnya lewat ujian",
+        id_h: "Ujian itu terasa berat — tapi lihat 3 perubahan ini dalam dirimu.",
+        id_s: "1. Kamu jadi lebih sering berdoa tulus meski sebelumnya jarang.\n2. Kamu berhenti berharap berlebihan pada manusia.\n3. Hati kamu lebih peka terhadap kesulitan orang lain.\n\nKalau tiga hal ini mulai tumbuh, bersyukurlah — ujianmu tidak sedang menghancurkanmu, ia sedang mendewasakan jiwamu.",
+        id_c: "Setiap ujian yang membuatmu lebih dekat kepada Allah sejatinya adalah nikmat yang menyamar.\n\n#UjianHidup #AkhlakMuslim #Muhasabah",
+        en_t: "3 Quiet Signs Allah Is Elevating You Through Tests",
+        en_h: "Hardships feel exhausting — yet look closely at these 3 quiet shifts in your heart.",
+        en_s: "1. You turn to prayer sincerely, not just out of routine.\n2. You stop placing heavy expectations on people.\n3. Your heart grows softer toward others who struggle.\n\nIf you see these growing, your test isn't breaking you — it's shaping you.",
+        en_c: "Any hardship that brings you closer to Allah is a mercy in disguise.\n\n#IslamicGrowth #Sabr #SpiritualReminder",
+        vis: "Klip dedaunan tertiup angin / air sungai mengalir jernih, teks lembut dengan fade-in."
+      },
+      {
+        id: 12, day: 12, format: "Teks", duration: "1 post", pillar: "Amalan Jumat",
+        id_t: "Satu kalimat syukur yang mengubah cara pandang hari ini",
+        id_h: "Sebelum menutup hari, berhenti sebentar dan ucapkan:",
+        id_s: "Alhamdulillah atas hal-hal baik yang terjadi hari ini, dan Alhamdulillah pula atas hal-hal yang belum sesuai rencana namun tetap menjagaku.\n\nSering kali kita baru sadar besarnya nikmat sehat dan tenang saat keduanya diuji. Semoga hari esok dipenuhi kemudahan.",
+        id_c: "Syukur hari ini: masih bisa bernapas lega, masih bisa berusaha. Apa satu hal yang kamu syukuri hari ini?\n\n#Alhamdulillah #Syukur #RefleksiHarian",
+        en_t: "One Sentence of Gratitude to Reset Your Day",
+        en_h: "Before ending today, pause and say softly:",
+        en_s: "Alhamdulillah for what went right today, and Alhamdulillah for what didn't — trusting there's wisdom I can't see yet.\n\nGratitude doesn't erase problems; it shifts the weight off your shoulders.",
+        en_c: "What's one ordinary blessing you're thankful for today?\n\n#Alhamdulillah #Gratitude #MuslimMindset",
+        vis: "Background teks polos warna hangat di Facebook."
+      },
+      {
+        id: 13, day: 13, format: "Video", duration: "2m", pillar: "Kisah",
+        id_t: "Kisah penjual susu jujur di masa Khalifah Umar",
+        id_h: "Siapa yang mengawasi kita saat tidak ada satu pun manusia yang melihat?",
+        id_s: "Pada suatu malam, Khalifah Umar mendengar percakapan seorang ibu dan anak penjual susu.\nSang ibu menyarankan mencampur air agar untung lebih banyak.\nNamun sang anak menolak dengan lembut: 'Jika Umar tidak melihat kita, bukankah Tuhan Umar Maha Melihat?'\n\nKejujuran bukan soal takut ketahuan manusia — kejujuran adalah kesadaran bahwa Allah selalu menyaksikan.",
+        id_c: "Nilai klasik tentang kejujuran dalam mencari rezeki yang halal dan berkah.\n\n#KisahIslam #Kejujuran #RezekiHalal #SejarahIslam",
+        en_t: "The Honest Milk Seller Story from Umar's Era",
+        en_h: "Who watches your integrity when no camera or boss is in the room?",
+        en_s: "One night, Caliph Umar overheard a mother telling her daughter to mix water into their milk for extra profit.\nThe daughter gently replied: 'If Umar doesn't see us, surely the Lord of Umar sees everything.'\n\nTrue barakah begins where integrity holds strong in secret.",
+        en_c: "A timeless story on honesty and halal livelihood.\n\n#IslamicStories #Integrity #HalalRizq #CaliphUmar",
+        vis: "Visual pasar tradisional / lentera malam / susu dituang, pacing bercerita 2 menit."
+      },
+      {
+        id: 14, day: 14, format: "Carousel", duration: "5 slide", pillar: "Produktivitas",
+        id_t: "Cara mengatur waktu ala muslim agar tidak terburu-buru",
+        id_h: "Slide 1: Berhenti atur jadwal pakai jam kerja saja — coba atur di antara 5 waktu shalat.",
+        id_s: "Slide 2: Subuh–Dzuhur: Fokus pekerjaan paling berat & butuh pikiran jernih.\nSlide 3: Dzuhur–Ashar: Meeting, komunikasi, & tugas kolaborasi.\nSlide 4: Ashar–Maghrib: Rapikan tugas kecil, olahraga ringan, keluarga.\nSlide 5: Maghrib–Isya: Istirahat, dzikir, & evaluasi tenang.",
+        id_c: "Ketika shalat jadi jangkar harian, waktu terasa jauh lebih teratur.\n\n#MuslimProduktif #ManajemenWaktu #BarakahTime",
+        en_t: "Time Blocking Around the 5 Daily Prayers",
+        en_h: "Slide 1: Stop letting random notifications run your day. Anchor your schedule around Salah.",
+        en_s: "Slide 2: Fajr to Dhuhr — Deep focus & creative work.\nSlide 3: Dhuhr to Asr — Calls, emails, & admin tasks.\nSlide 4: Asr to Maghrib — Wrap up, movement, & family.\nSlide 5: Maghrib to Isha — Rest, dhikr, & quiet reflection.",
+        en_c: "When prayer anchors your schedule, hustle turns into calm rhythm.\n\n#IslamicProductivity #TimeBlocking #Barakah",
+        vis: "Diagram timeline harian bersih 5 blok warna lembut."
+      },
+      {
+        id: 15, day: 15, format: "Reels", duration: "45d", pillar: "Doa",
+        id_t: "Dzikir singkat penenang pikiran sebelum tidur",
+        id_h: "Mata sudah mengantuk tapi pikiran masih muter ke mana-mana?",
+        id_s: "Coba lakukan 3 menit sebelum meletakkan HP:\n- Baca tasbih 33x (Subhanallah)\n- Tahmid 33x (Alhamdulillah)\n- Takbir 34x (Allahu Akbar)\n\nTutup dengan memaafkan semua orang yang membuatmu lelah hari ini. Biarkan hatimu tidur dalam keadaan ringan.",
+        id_c: "Tidur yang nyenyak dimulai dari hati yang tidak menyimpan beban.\n\n#DzikirMalam #Overthinking #DoaTidur #Tenang",
+        en_t: "A Short Dhikr to Calm an Overthinking Mind",
+        en_h: "Exhausted, yet your mind refuses to switch off at night?",
+        en_s: "Put your phone down 3 minutes early and practice Tasbih Fatimah:\n- 33x Subhanallah\n- 33x Alhamdulillah\n- 34x Allahu Akbar\n\nEnd by forgiving anyone who drained your energy today. Let your heart sleep light.",
+        en_c: "Peaceful sleep starts with an unburdened heart.\n\n#Dhikr #SleepPeacefully #Overthinking #IslamicReminder",
+        vis: "B-roll kamar redup / bintang malam / bulan sabit dengan audio ambient tenang."
+      },
+      {
+        id: 16, day: 16, format: "Reels", duration: "50d", pillar: "Tadabbur",
+        id_t: "Mengapa memaafkan itu lebih menenangkan hati kita sendiri",
+        id_h: "Menyimpan dendam itu seperti minum racun sambil berharap orang lain yang sakit.",
+        id_s: "Memaafkan bukan berarti membenarkan kesalahan orang lain.\nMemaafkan artinya kamu memilih membebaskan hatimu sendiri dari beban yang tidak perlu dibawa ke mana-mana.\n\nKamu tetap boleh menjaga jarak sehat, sambil mendoakan yang baik dan melangkah maju.",
+        id_c: "Hati yang lapang jauh lebih bernilai daripada memenangkan perdebatan.\n\n#Memaafkan #KetenanganHati #Tadabbur",
+        en_t: "Why Forgiveness Heals You Before Anyone Else",
+        en_h: "Holding onto resentment only drains the person carrying it.",
+        en_s: "Forgiving doesn't mean excusing what hurt you.\nIt means deciding your peace is too valuable to rent out to yesterday's wound.\n\nYou can keep healthy boundaries and still release the bitterness.",
+        en_c: "Protect your peace by letting go of heavy grudges.\n\n#Forgiveness #EmotionalPeace #IslamicWisdom",
+        vis: "Footage ombak laut surut pelan di pasir, simbol melepaskan beban."
+      },
+      {
+        id: 17, day: 17, format: "Carousel", duration: "4 slide", pillar: "Fiqih Ringkas",
+        id_t: "Adab bermedia sosial yang menjaga pahala harian",
+        id_h: "Slide 1: Jari kita di media sosial juga punya catatan amal.",
+        id_s: "Slide 2: Cek kebenaran berita sebelum membagikan (tabayyun — QS. Al-Hujurat: 6).\nSlide 3: Tahan komentar yang merendahkan meski berbeda pendapat.\nSlide 4: Bagikan yang bermanfaat — supaya jadi amal jariyah kecil.",
+        id_c: "Jadikan timeline kita tempat yang sejuk untuk siapa pun yang singgah.\n\n#AdabMedsos #Tabayyun #EtikaMuslim",
+        en_t: "Islamic Etiquette on Social Media to Protect Your Peace",
+        en_h: "Slide 1: Every comment and share counts toward our daily deeds.",
+        en_s: "Slide 2: Verify before sharing (Quran 49:6).\nSlide 3: Skip arguments that only steal your calm.\nSlide 4: Post what lifts hearts and adds lasting value.",
+        en_c: "Let your corner of the internet feel calm and truthful.\n\n#IslamicEthics #DigitalAdab #MuslimReminder",
+        vis: "Slide bersih ikon ponsel minimal dan kutipan jelas."
+      },
+      {
+        id: 18, day: 18, format: "Reels", duration: "60d", pillar: "Rezeki",
+        id_t: "3 kebiasaan kecil yang membuka pintu keberkahan rumah",
+        id_h: "Rumah nggak harus mewah untuk terasa menenangkan dan penuh berkah.",
+        id_s: "1. Biasakan mengucapkan salam saat masuk rumah.\n2. Jaga kebersihan dan hindari menumpuk amarah di dalam rumah.\n3. Hidupkan bacaan Al-Qur'an walau beberapa ayat setiap hari.\n\nRumah yang dipenuhi kelembutan adalah tempat pulang terbaik.",
+        id_c: "Berawal dari kebiasaan sederhana yang dijaga bersama keluarga.\n\n#RumahBerkah #KeluargaSakinah #Habits",
+        en_t: "3 Small Habits That Bring Barakah Into Your Home",
+        en_h: "A home doesn't need to be expensive to feel deeply peaceful.",
+        en_s: "1. Greet your home with Salam every time you step inside.\n2. Keep it tidy and speak gently to one another.\n3. Let a few verses of the Quran be heard each day.\n\nBarakah turns an ordinary house into a sanctuary.",
+        en_c: "Small daily habits change the entire energy of a home.\n\n#BarakahHome #MuslimFamily #PeacefulHome",
+        vis: "B-roll sudut rumah rapi hangat, sinar matahari pagi, teh hangat."
+      },
+      {
+        id: 19, day: 19, format: "Teks", duration: "1 post", pillar: "Amalan Jumat",
+        id_t: "Doa apa yang paling ingin kamu sampaikan Jumat ini?",
+        id_h: "Menjelang sore hari Jumat, ada satu waktu singkat di mana doa begitu dekat...",
+        id_s: "Ambil jeda 2 menit sore ini.\nAngkat tangan, doakan orang tuamu, keluargamu, kesehatanmu, dan langkahmu ke depan.\n\nSemoga apa pun doa baik yang sedang kamu simpan diam-diam di hati, Allah mudahkan dengan cara terindah.",
+        id_c: "Selamat menunaikan ibadah Jumat & jangan lupa waktu mustajab sore ini.\n\n#JumatBerkah #DoaJumat #Muhasabah",
+        en_t: "What Silent Dua Are You Carrying Into Jumu'ah?",
+        en_h: "There's a quiet, blessed hour every Friday afternoon before Maghrib...",
+        en_s: "Set aside 2 quiet minutes today.\nMake sincere dua for your parents, your health, your peace, and the path ahead.\n\nMay Allah answer the quiet prayers you haven't told anyone else.",
+        en_c: "Jumu'ah Mubarak. Don't forget that brief hour of dua before sunset.\n\n#JumuahDua #FridayBlessings #Islam",
+        vis: "Background teks polos biru gelap / hijau zaitun tenang."
+      },
+      {
+        id: 20, day: 20, format: "Video", duration: "2–3m", pillar: "Kisah",
+        id_t: "Pelajaran tawadhu dari Imam Syafi'i menghadapi perbedaan",
+        id_h: "Ilmu yang tinggi justru membuat seseorang semakin lembut, bukan semakin suka berdebat.",
+        id_s: "Imam Syafi'i dikenal sangat menghormati pendapat yang berbeda.\nSikap beliau menjadi teladan: 'Pendapatku benar namun mungkin salah, dan pendapat orang lain salah namun mungkin benar.'\n\nDi zaman sekarang ketika orang mudah terpancing emosi, kerendahan hati seperti ini sangat langka dan berharga.",
+        id_c: "Semakin dalam ilmu, seharusnya semakin teduh akhlak kita.\n\n#ImamSyafii #Tawadhu #AdabBerbeda",
+        en_t: "Imam Shafi'i's Timeless Lesson on Humility",
+        en_h: "True knowledge makes a person gentler — not louder.",
+        en_s: "Imam Shafi'i famously modeled grace in disagreement: holding firm to his view while leaving room for humility and respect.\n\nIn a world full of harsh debates, calm humility stands out more than ever.",
+        en_c: "May our learning always soften our character.\n\n#ImamShafii #Humility #IslamicWisdom",
+        vis: "B-roll perpustakaan buku klasik / pena menulis / cahaya lampu hangat."
+      },
+      {
+        id: 21, day: 21, format: "Reels", duration: "40d", pillar: "Tadabbur",
+        id_t: "Tidak semua yang cepat itu baik — hikmah proses",
+        id_h: "Melihat orang lain lebih cepat sampai bukan berarti kamu sedang tertinggal.",
+        id_s: "Pohon bambu butuh waktu lama menguatkan akarnya sebelum menjulang tinggi.\nBegitu juga manusia — kadang Allah mematangkan dulu kesabaran dan karakter kita sebelum memberi amanah yang lebih besar.\n\nNikmati prosesmu hari ini.",
+        id_c: "Waktumu akan tiba saat kamu benar-benar siap memegangnya.\n\n#ProsesHidup #Refleksi #TadabburHarian",
+        en_t: "Not Every Delay Is a Denial: Embracing Allah's Timing",
+        en_h: "Seeing someone else arrive first doesn't mean you're running late.",
+        en_s: "Strong roots grow underground where no one applauds.\nOften, Allah strengthens your patience first so you can truly carry the blessing when it arrives.\n\nTrust your pace.",
+        en_c: "What's meant for you won't miss you.\n\n#AllahsTiming #Patience #MuslimReminder",
+        vis: "B-roll hutan bambu / tanaman hijau tumbuh / sinar matahari menembus daun."
+      },
+      {
+        id: 22, day: 22, format: "Carousel", duration: "4 slide", pillar: "Keluarga",
+        id_t: "3 kalimat baik untuk orang tua sebelum terlambat",
+        id_h: "Slide 1: Kadang orang tua tidak butuh hadiah mahal — mereka hanya ingin mendengar 3 kalimat ini.",
+        id_s: "Slide 2: 'Terima kasih sudah selalu mendoakan aku.'\nSlide 3: 'Maaf kalau aku sering sibuk atau kurang perhatian.'\nSlide 4: 'Sehat-sehat terus ya, aku sayang.' — Kirim pesan atau telepon hari ini.",
+        id_c: "Selagi masih diberi waktu, jangan menunda kalimat baik untuk mereka.\n\n#BaktiOrangTua #Keluarga #BirrulWalidain",
+        en_t: "3 Kind Words Your Parents Need to Hear Today",
+        en_h: "Slide 1: Most parents don't wait for expensive gifts — they quietly wait for these 3 lines.",
+        en_s: "Slide 2: 'Thank you for always keeping me in your duas.'\nSlide 3: 'I'm sorry for the days I was too busy to call.'\nSlide 4: 'I love you — please take care of your health.'",
+        en_c: "Send the text or make the call while you still have the chance.\n\n#ParentsInIslam #BirrAlWalidayn #Family",
+        vis: "Tipografi lembut latar krem dengan ilustrasi bunga atau siluet hangat."
+      },
+      {
+        id: 23, day: 23, format: "Reels", duration: "50d", pillar: "Doa",
+        id_t: "Mengapa doa belum dikabulkan? 3 kemungkinan indahnya",
+        id_h: "Tidak ada satu pun doa tulus yang benar-benar sia-sia.",
+        id_s: "Dalam ajaran Islam (HR. Ahmad), doa seorang muslim disimpan dalam 3 bentuk terbaik:\n1. Dikabulkan langsung sesuai yang diminta.\n2. Disimpan sebagai kebaikan besar di akhirat.\n3. Digunakan untuk menjauhkan keburukan yang setara.\n\nJadi teruslah berdoa dengan yakin — tidak ada doa yang jatuh sia-sia.",
+        id_c: "Setiap doa yang kamu bisikkan selalu didengar oleh Yang Maha Mendengar.\n\n#KekuatanDoa #Doa #IslamicReminder",
+        en_t: "Why Your Dua Isn't Answered Yet (3 Merciful Ways)",
+        en_h: "Not a single sincere dua ever disappears into thin air.",
+        en_s: "Islamic tradition reminds us that sincere dua returns in one of 3 merciful ways:\n1. Given right when you ask.\n2. Saved as a greater reward in the Hereafter.\n3. Used to shield you from an equal harm you never saw coming.\n\nKeep asking with hope.",
+        en_c: "Every whispered prayer is heard and answered in mercy.\n\n#PowerOfDua #Islam #Hope",
+        vis: "Klip awan bergerak tenang di langit biru/senja, teks 3 poin muncul bertahap."
+      },
+      {
+        id: 24, day: 24, format: "Teks", duration: "1 post", pillar: "Akhlak",
+        id_t: "Berhenti membandingkan perjalanan rezeki dengan orang lain",
+        id_h: "Setiap orang punya garis start dan jadwal panen yang berbeda.",
+        id_s: "Yang terlihat di media sosial sering kali hanya cuplikan terbaiknya, bukan proses panjang dan malam-malam cemas di baliknya.\n\nFokus saja merawat amanah kecilmu sendiri. Syukuri yang sudah ada, perbaiki yang masih kurang, dan doakan kebaikan bagi orang lain — hati jadi jauh lebih lega.",
+        id_c: "Cukup bandingkan dirimu hari ini dengan dirimu kemarin.\n\n#Qanaah #KetenanganHati #SelfReminder",
+        en_t: "Stop Comparing Your Rizq Timeline to Others",
+        en_h: "Everyone has a different starting line and a different season to bloom.",
+        en_s: "Social media shows highlight reels, never the quiet worries behind them.\n\nFocus on your own blessings, improve one small step at a time, and wish others well — your heart will feel ten times lighter.",
+        en_c: "Your only fair comparison is who you were yesterday.\n\n#Qanaah #Contentment #MuslimPeace",
+        vis: "Postingan teks murni di latar polos lembut."
+      },
+      {
+        id: 25, day: 25, format: "Reels", duration: "45d", pillar: "Fiqih Ringkas",
+        id_t: "Cara menjaga khusyuk 2 menit pertama saat shalat",
+        id_h: "Baru takbiratul ihram tapi pikiran langsung ingat kerjaan & chat?",
+        id_s: "Coba 3 langkah kecil sebelum takbir:\n1. Tarik napas dalam dan tinggalkan notifikasi HP jauh dari jangkauan.\n2. Sadari ini mungkin shalat terakhir kita hari ini.\n3. Pelankan bacaan Al-Fatihah — resapi satu ayat per tarikan napas.\n\nKhusyuk adalah latihan harian, bukan kesempurnaan instan.",
+        id_c: "Mulai perbaiki pelan-pelan dari 2 menit pertama saja.\n\n#ShalatKhusyuk #TipsIbadah #BelajarIslam",
+        en_t: "How to Build Focus in the First 2 Minutes of Salah",
+        en_h: "Ever say Allahu Akbar and immediately remember 10 unread messages?",
+        en_s: "Try 3 small shifts before beginning:\n1. Place your phone out of sight for 5 minutes.\n2. Take one slow breath and pause between transitions.\n3. Slow down Al-Fatihah — reflect on one verse at a time.\n\nKhushu is built through gentle practice, not perfection.",
+        en_c: "Start with just the first 2 minutes today.\n\n#Khushu #SalahTips #MuslimDaily",
+        vis: "Visual sajadah rapi / cahaya pagi tenang, tipografi bersih."
+      },
+      {
+        id: 26, day: 26, format: "Reels", duration: "60d", pillar: "Amalan Jumat",
+        id_t: "Cara mudah khatam Surat Al-Kahfi setiap Jumat",
+        id_h: "Ngerasa Surat Al-Kahfi terlalu panjang kalau dibaca sekaligus? Coba trik bagi 4 ini.",
+        id_s: "Membaca Al-Kahfi di hari Jumat terasa jauh lebih ringan kalau dibagi:\n- Setelah Subuh: ayat 1–27\n- Setelah Dzuhur: ayat 28–59\n- Setelah Ashar: ayat 60–82\n- Sebelum Maghrib: ayat 83–110\n\nCukup 5–7 menit setiap jeda, dan hari Jumatmu tetap penuh cahaya.",
+        id_c: "Simpan jadwal bagi 4 ini biar nggak kewalahan lagi setiap hari Jumat!\n\n#AlKahfi #JumatBerkah #TipsTilawah",
+        en_t: "How to Finish Surah Al-Kahf Easily Every Friday",
+        en_h: "Find Surah Al-Kahf long to read in one sitting? Try the 4-part split.",
+        en_s: "Break it gently across your day:\n- After Fajr: verses 1–27\n- After Dhuhr: verses 28–59\n- After Asr: verses 60–82\n- Before Maghrib: verses 83–110\n\nJust 5–7 minutes per break — easy to keep consistent.",
+        en_c: "Save this simple Friday reading split for later.\n\n#SurahAlKahf #JumuahMubarak #QuranHabits",
+        vis: "Visual mushaf Al-Qur'an terbuka di meja kayu + teks jadwal 4 bagian."
+      },
+      {
+        id: 27, day: 27, format: "Video", duration: "2–3m", pillar: "Kisah",
+        id_t: "Sedekah tersembunyi yang menyelamatkan dari kesempitan",
+        id_h: "Tahukah kamu, sedekah terbaik justru yang membuat hati kita tetap rendah?",
+        id_s: "Tidak perlu menunggu kaya untuk memberi.\nTerkadang berbagi makan siang sederhana, membantu orang kesulitan di jalan, atau bersedekah diam-diam tanpa menyebut nama justru membawa ketenangan luar biasa.\n\nSedekah tidak pernah mengurangi harta — ia menambah keberkahan dan menjaga kita dari banyak kesulitan yang tak terlihat.",
+        id_c: "Berapapun nilainya, keikhlasan selalu membuatnya besar di sisi Allah.\n\n#Sedekah #Keberkahan #KisahHikmah",
+        en_t: "The Power of Quiet, Hidden Charity",
+        en_h: "You don't need to be wealthy to experience the peace of giving.",
+        en_s: "A quiet meal shared, a small anonymous donation, or easing someone's stress without posting about it — charity never decreases what you own.\n\nIt brings protection, softness to the heart, and unexpected barakah.",
+        en_c: "Hidden kindness leaves the loudest mark on the heart.\n\n#Sadaqah #CharityInIslam #Barakah",
+        vis: "B-roll tangan berbagi kopi/makanan sederhana, langit hangat, musik ambient lembut."
+      },
+      {
+        id: 28, day: 28, format: "Carousel", duration: "4 slide", pillar: "Doa",
+        id_t: "Kumpulan doa kelapangan hati & kemudahan urusan",
+        id_h: "Slide 1: Simpan 3 doa pendek ini untuk hari-hari ketika urusan terasa rumit.",
+        id_s: "Slide 2: Rabbi ishrah li sadri wa yassir li amri (QS. Taha: 25–26) — Lapangkan dadaku dan mudahkan urusanku.\nSlide 3: La ilaha illa Anta subhanaka inni kuntu minaz-zalimin (QS. Al-Anbiya: 87).\nSlide 4: Ya Hayyu Ya Qayyum bi rahmatika astaghith.",
+        id_c: "Doa yang pendek tapi maknanya begitu dalam untuk menenangkan dada yang sesak.\n\n#DoaHarian #LapangHati #QuranDua",
+        en_t: "Duas for Relief, Clarity, and Ease",
+        en_h: "Slide 1: Save these 3 short Quranic & prophetic duas for overwhelming days.",
+        en_s: "Slide 2: Rabbi ishrah li sadri wa yassir li amri (Quran 20:25–26) — Expand my chest and ease my task.\nSlide 3: La ilaha illa Anta subhanaka inni kuntu minaz-zalimin (Quran 21:87).\nSlide 4: Ya Hayyu Ya Qayyum, in Your mercy I seek relief.",
+        en_c: "Short words, deep comfort for tight moments.\n\n#QuranDuas #PeaceAndEase #IslamicReminder",
+        vis: "4 slide elegan warna hijau emerald gelap/krem lembut dengan kontras teks tinggi."
+      },
+      {
+        id: 29, day: 29, format: "Reels", duration: "50d", pillar: "Tadabbur",
+        id_t: "Menjadi versi muslim yang lebih tenang bulan depan",
+        id_h: "Kamu nggak perlu berubah 100% dalam semalam untuk jadi lebih baik.",
+        id_s: "Pilih saja 1 hal kecil untuk bulan depan:\n- Perbaiki satu waktu shalat agar lebih tepat waktu.\n- Kurangi 15 menit scroll tanpa tujuan.\n- Tambahkan satu amal baik harian yang konsisten.\n\nAllah mencintai amalan yang terus-menerus walaupun sedikit.",
+        id_c: "Kecil tapi konsisten jauh lebih kuat daripada besar tapi berhenti di minggu pertama.\n\n#Istiqomah #SelfImprovement #MuslimReminder",
+        en_t: "Becoming a Calmer, More Grounded Muslim Next Month",
+        en_h: "You don't need to reinvent your whole life overnight.",
+        en_s: "Pick just one small promise for next month:\n- Pray one daily prayer on time without rushing.\n- Cut 15 minutes of mindless scrolling.\n- Keep one tiny daily act of kindness.\n\nThe most beloved deeds are the small ones done consistently.",
+        en_c: "Small and steady always beats dramatic and short-lived.\n\n#Istiqamah #IslamicHabits #Growth",
+        vis: "Footage jalan setapak pagi hari / langkah kaki / secangkir teh hangat."
+      },
+      {
+        id: 30, day: 30, format: "Teks", duration: "1 post", pillar: "Muhasabah",
+        id_t: "Tuliskan 1 nikmat kecil hari ini di kolom komentar",
+        id_h: "Menutup 30 hari ini, mari berlatih melihat kebaikan kecil di sekitar kita.",
+        id_s: "Bisa bangun dalam keadaan sehat, minum air segar, mendengar suara keluarga, atau punya waktu beristirahat malam ini — semuanya nikmat besar yang sering terlewat.\n\nKalau berkenan, tulis 1 nikmat sederhana yang membuatmu tersenyum hari ini.",
+        id_c: "Terima kasih sudah menemani refleksi 30 hari ini. Semoga keberkahan selalu menyertai rumah dan langkah kita.\n\n#30HariMuhasabah #Syukur #KomunitasIslami",
+        en_t: "Write Down 1 Quiet Blessing You Noticed Today",
+        en_h: "Closing this 30-day reflection, let's practice noticing the small mercies.",
+        en_s: "Waking up well, clean water, a warm meal, a quiet evening — ordinary blessings are often the biggest gifts.\n\nShare one simple blessing that made you grateful today.",
+        en_c: "Thank you for walking through these 30 days together. May barakah fill your home.\n\n#30DayReflection #Alhamdulillah #Community",
+        vis: "Background teks polos warna cerah lembut."
+      }
+    ];
+
+    const SAFETY_ITEMS = [
+      { id: "orig", label: "Konten 100% orisinal / transformatif (bukan reupload potongan video orang lain tanpa narasi & editing unik)." },
+      { id: "wm", label: "Tidak ada watermark aplikasi lain (TikTok, CapCut template logo, SnackVideo, dll.)." },
+      { id: "audio", label: "Audio aman monetisasi: suara sendiri (VO) atau musik dari Facebook Sound Collection / bebas royalti." },
+      { id: "len", label: "Jika Reels: durasi optimal 30–90 detik (minimum syarat Content Monetization adalah 10 detik)." },
+      { id: "bait", label: "Tidak ada engagement bait (misal: 'Ketik Aamiin kalau tidak mau...', 'Share ke 10 orang atau...')." },
+      { id: "sens", label: "Bebas konten sensitif: tidak mengeksploitasi tragedi, politik panas, perpecahan golongan, atau klaim medis palsu." },
+      { id: "src", label: "Sumber ayat Al-Qur'an (surah & ayat) dan hadits sudah dicek keabsahannya." },
+      { id: "vis", label: "Visual jelas, vertikal (9:16 untuk Reels) atau mudah terbaca di HP, teks subtitle tidak terpotong." },
+      { id: "hook", label: "Hook 3 detik pertama langsung menyapa kebutuhan/perasaan audiens tanpa intro panjang." },
+      { id: "cross", label: "Siap diposting/dijadwalkan di Meta Business Suite (dan cross-post ke Instagram bila perlu)." }
+    ];
+
+    const STORE_KEY = "fb_islami_studio_v1";
+    let state = loadState();
+    let currentTab = "ideas";
+    let activeIdeaId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { lang: "id", statuses: {}, notes: {}, customIdeas: [], safety: {} };
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateHeaderStats();
+    }
+    function allIdeas() {
+      return [...BASE_IDEAS, ...state.customIdeas];
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add("hidden"), 1800);
+    }
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Tersalin!")).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast("Tersalin!"); } catch (e) {}
+      ta.remove();
+    }
+
+    function updateHeaderStats() {
+      const list = allIdeas();
+      const pub = list.filter(i => (state.statuses[i.id] || "Ide") === "Tayang").length;
+      const rdy = list.filter(i => (state.statuses[i.id] || "Ide") === "Siap").length;
+      const checked = SAFETY_ITEMS.filter(s => state.safety[s.id]).length;
+      const pct = Math.round((checked / SAFETY_ITEMS.length) * 100);
+      document.getElementById("stat-published").textContent = `${pub} / ${list.length}`;
+      document.getElementById("stat-ready").textContent = String(rdy);
+      document.getElementById("stat-safety").textContent = `${pct}%`;
+    }
+
+    function renderLangButtons() {
+      const idBtn = document.getElementById("lang-id");
+      const enBtn = document.getElementById("lang-en");
+      if (state.lang === "id") {
+        idBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        enBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer";
+      } else {
+        enBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer";
+        idBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-[var(--muted-foreground)] cursor-pointer";
+      }
+    }
+
+    function renderTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = active
+          ? "tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer shrink-0"
+          : "tab-btn px-3.5 py-2 rounded-xl text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0";
+      });
+      ["ideas", "calc", "safety", "strategy"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", t !== currentTab);
+      });
+    }
+
+    function statusClasses(st) {
+      if (st === "Tayang") return "border-[var(--success)] text-[var(--success)]";
+      if (st === "Siap") return "border-[var(--primary)] text-[var(--primary)]";
+      if (st === "Draft") return "border-[var(--warning)] text-[var(--warning)]";
+      return "border-[var(--border)] text-[var(--muted-foreground)]";
+    }
+
+    function renderIdeas() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const fmt = document.getElementById("filter-format").value;
+      const stf = document.getElementById("filter-status").value;
+      const plf = document.getElementById("filter-pillar").value;
+
+      const list = allIdeas().filter(item => {
+        const st = state.statuses[item.id] || "Ide";
+        const title = state.lang === "id" ? item.id_t : item.en_t;
+        const hook = state.lang === "id" ? item.id_h : item.en_h;
+        if (fmt !== "all" && item.format !== fmt) return false;
+        if (stf !== "all" && st !== stf) return false;
+        if (plf !== "all" && item.pillar !== plf) return false;
+        if (q && !(title.toLowerCase().includes(q) || hook.toLowerCase().includes(q) || item.pillar.toLowerCase().includes(q))) return false;
+        return true;
+      });
+
+      document.getElementById("result-count").textContent = `${list.length} ide`;
+      const container = document.getElementById("ideas-list");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="col-span-full bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 text-center text-xs text-[var(--muted-foreground)]">Tidak ada ide yang cocok dengan filter saat ini.</div>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const st = state.statuses[item.id] || "Ide";
+        const title = state.lang === "id" ? item.id_t : item.en_t;
+        const hook = state.lang === "id" ? item.id_h : item.en_h;
+        const card = document.createElement("div");
+        card.className = "bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-col gap-2 hover:border-[var(--primary)] transition-colors cursor-pointer";
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <span class="font-semibold text-[var(--primary)]">Hari ${item.day} · ${item.format}${item.duration ? ` (${item.duration})` : ""}</span>
+            <select data-sid="${item.id}" class="status-sel bg-[var(--background)] border rounded-lg px-2 py-0.5 text-xs font-medium cursor-pointer ${statusClasses(st)}">
+              ${["Ide","Draft","Siap","Tayang"].map(o => `<option value="${o}" ${o===st?"selected":""}>${o}</option>`).join("")}
+            </select>
+          </div>
+          <div class="text-sm font-bold text-[var(--foreground)] leading-snug">${title}</div>
+          <div class="text-xs text-[var(--muted-foreground)] line-clamp-2">${hook}</div>
+          <div class="flex items-center justify-between pt-1.5 mt-auto border-t border-[var(--border)] text-xs">
+            <span class="px-2 py-0.5 rounded-md bg-[var(--background)] text-[var(--muted-foreground)]">${item.pillar}</span>
+            <span class="text-[var(--link)] font-semibold">Buka Script →</span>
+          </div>
+        `;
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".status-sel")) return;
+          openDetail(item.id);
+        });
+        card.querySelector(".status-sel").addEventListener("change", (e) => {
+          state.statuses[item.id] = e.target.value;
+          saveState();
+          renderIdeas();
+        });
+        container.appendChild(card);
+      });
+    }
+
+    function openDetail(id) {
+      const item = allIdeas().find(x => x.id === id);
+      if (!item) return;
+      activeIdeaId = id;
+      const isId = state.lang === "id";
+      document.getElementById("md-meta").textContent = `Hari ${item.day} · ${item.format}${item.duration ? ` (${item.duration})` : ""} · ${item.pillar} · ${isId ? "Bahasa Indonesia" : "English (RPM+)"}`;
+      document.getElementById("md-title").textContent = isId ? item.id_t : item.en_t;
+      document.getElementById("md-hook").textContent = isId ? item.id_h : item.en_h;
+      document.getElementById("md-script").textContent = isId ? item.id_s : item.en_s;
+      document.getElementById("md-caption").textContent = isId ? item.id_c : item.en_c;
+      document.getElementById("md-visual").textContent = item.vis || "Footage estetik Islami/alam bebas royalti dengan teks subtitle besar.";
+      document.getElementById("md-status").value = state.statuses[id] || "Ide";
+      document.getElementById("md-note").value = state.notes[id] || "";
+      document.getElementById("detail-modal").classList.remove("hidden");
+    }
+
+    function renderCalc() {
+      const views = Number(document.getElementById("in-views").value);
+      const rpm = Number(document.getElementById("in-rpm").value);
+      const stars = Number(document.getElementById("in-stars").value);
+      const aff = Number(document.getElementById("in-aff").value);
+      const rate = Number(document.getElementById("in-rate").value) || 16000;
+
+      const adsUsd = (views / 1000) * rpm;
+      const starsUsd = stars * 0.01;
+      const totalUsd = adsUsd + starsUsd + aff;
+      const totalIdr = totalUsd * rate;
+
+      document.getElementById("val-views").textContent = views.toLocaleString("id-ID");
+      document.getElementById("val-rpm").textContent = `$${rpm.toFixed(2)}`;
+      document.getElementById("val-stars").textContent = stars.toLocaleString("id-ID");
+      document.getElementById("val-aff").textContent = `$${aff.toLocaleString("id-ID")}`;
+
+      document.getElementById("out-ads").textContent = `$${adsUsd.toFixed(2)}`;
+      document.getElementById("out-stars").textContent = `$${starsUsd.toFixed(2)}`;
+      document.getElementById("out-aff").textContent = `$${aff.toFixed(2)}`;
+      document.getElementById("out-total-usd").textContent = `$${totalUsd.toFixed(2)}`;
+      document.getElementById("out-total-idr").textContent = `≈ Rp${Math.round(totalIdr).toLocaleString("id-ID")}`;
+
+      const denom = totalUsd > 0 ? totalUsd : 1;
+      document.getElementById("bar-ads").style.width = `${(adsUsd / denom) * 100}%`;
+      document.getElementById("bar-stars").style.width = `${(starsUsd / denom) * 100}%`;
+      document.getElementById("bar-aff").style.width = `${(aff / denom) * 100}%`;
+
+      document.querySelectorAll(".rpm-preset").forEach(btn => {
+        const match = Math.abs(Number(btn.dataset.rpm) - rpm) < 0.005;
+        btn.className = match
+          ? "rpm-preset px-3 py-2 rounded-xl border border-[var(--primary)] bg-[var(--background)] text-left text-xs cursor-pointer transition-colors"
+          : "rpm-preset px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-left text-xs cursor-pointer transition-colors";
+      });
+    }
+
+    function renderSafety() {
+      const container = document.getElementById("safety-list");
+      container.innerHTML = "";
+      let checked = 0;
+      SAFETY_ITEMS.forEach(item => {
+        const isOn = !!state.safety[item.id];
+        if (isOn) checked++;
+        const row = document.createElement("label");
+        row.className = "flex items-start gap-2.5 p-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] cursor-pointer text-xs";
+        row.innerHTML = `
+          <input type="checkbox" ${isOn ? "checked" : ""} data-cid="${item.id}" class="mt-0.5 accent-[var(--success)] shrink-0" />
+          <span class="${isOn ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)]"} leading-relaxed">${item.label}</span>
+        `;
+        row.querySelector("input").addEventListener("change", (e) => {
+          state.safety[item.id] = e.target.checked;
+          saveState();
+          renderSafety();
+        });
+        container.appendChild(row);
+      });
+      const pct = Math.round((checked / SAFETY_ITEMS.length) * 100);
+      const badge = document.getElementById("safety-badge");
+      const bar = document.getElementById("safety-progress");
+      bar.style.width = `${pct}%`;
+      if (pct === 100) {
+        badge.textContent = `${pct}% · Aman & Siap Upload`;
+        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--success)] text-[var(--success)]";
+        bar.style.backgroundColor = "var(--success)";
+      } else if (pct >= 70) {
+        badge.textContent = `${pct}% · Hampir Siap`;
+        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--warning)] text-[var(--warning)]";
+        bar.style.backgroundColor = "var(--warning)";
+      } else {
+        badge.textContent = `${pct}% · Perlu Cek`;
+        badge.className = "px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] text-[var(--muted-foreground)]";
+        bar.style.backgroundColor = "var(--primary)";
+      }
+    }
+
+    // Event bindings
+    document.getElementById("lang-id").addEventListener("click", () => { state.lang = "id"; saveState(); renderLangButtons(); renderIdeas(); });
+    document.getElementById("lang-en").addEventListener("click", () => { state.lang = "en"; saveState(); renderLangButtons(); renderIdeas(); });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => { currentTab = btn.dataset.tab; renderTabs(); });
+    });
+
+    document.getElementById("toggle-filters").addEventListener("click", () => {
+      const fb = document.getElementById("filter-bar");
+      fb.classList.toggle("hidden");
+      fb.classList.toggle("flex");
+    });
+
+    ["search-input", "filter-format", "filter-status", "filter-pillar"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderIdeas);
+      document.getElementById(id).addEventListener("change", renderIdeas);
+    });
+
+    document.getElementById("close-detail").addEventListener("click", () => {
+      document.getElementById("detail-modal").classList.add("hidden");
+    });
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") e.target.classList.add("hidden");
+    });
+    document.getElementById("md-status").addEventListener("change", (e) => {
+      if (activeIdeaId == null) return;
+      state.statuses[activeIdeaId] = e.target.value;
+      saveState();
+      renderIdeas();
+    });
+    document.getElementById("md-note").addEventListener("input", (e) => {
+      if (activeIdeaId == null) return;
+      state.notes[activeIdeaId] = e.target.value;
+      saveState();
+    });
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => copyText(document.getElementById(btn.dataset.copy).textContent));
+    });
+    document.getElementById("md-copy-all").addEventListener("click", () => {
+      const full = [
+        document.getElementById("md-title").textContent,
+        "\nHOOK:\n" + document.getElementById("md-hook").textContent,
+        "\nSCRIPT:\n" + document.getElementById("md-script").textContent,
+        "\nCAPTION:\n" + document.getElementById("md-caption").textContent
+      ].join("\n");
+      copyText(full);
+    });
+
+    document.getElementById("open-add-modal").addEventListener("click", () => {
+      document.getElementById("add-modal").classList.remove("hidden");
+    });
+    document.getElementById("close-add").addEventListener("click", () => {
+      document.getElementById("add-modal").classList.add("hidden");
+    });
+    document.getElementById("add-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const nextDay = allIdeas().length + 1;
+      const title = document.getElementById("new-title").value.trim();
+      const hook = document.getElementById("new-hook").value.trim() || title;
+      const script = document.getElementById("new-script").value.trim() || "Isi script kustom kamu di sini.";
+      const format = document.getElementById("new-format").value;
+      const pillar = document.getElementById("new-pillar").value;
+      state.customIdeas.push({
+        id: Date.now(), day: nextDay, format, duration: format === "Reels" ? "45d" : "", pillar,
+        id_t: title, id_h: hook, id_s: script, id_c: `${title}\n\n#Islami #PengingatDiri #${pillar.replace(/\s+/g, "")}`,
+        en_t: title, en_h: hook, en_s: script, en_c: `${title}\n\n#IslamicReminder #${pillar.replace(/\s+/g, "")}`,
+        vis: "Visual tenang orisinal + teks subtitle besar."
+      });
+      saveState();
+      renderIdeas();
+      e.target.reset();
+      document.getElementById("add-modal").classList.add("hidden");
+      showToast("Ide baru tersimpan!");
+    });
+
+    document.querySelectorAll(".rpm-preset").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.getElementById("in-rpm").value = btn.dataset.rpm;
+        renderCalc();
+      });
+    });
+    ["in-views", "in-rpm", "in-stars", "in-aff", "in-rate"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderCalc);
+    });
+    document.getElementById("reset-safety").addEventListener("click", () => {
+      state.safety = {};
+      saveState();
+      renderSafety();
+    });
+
+    // Init
+    renderLangButtons();
+    renderTabs();
+    renderIdeas();
+    renderCalc();
+    renderSafety();
+    updateHeaderStats();
+  </script>
+</body>
+</html>
